@@ -693,11 +693,11 @@
     </Filters>
     <Scopes>
       <Scope>
-        <ScopeId>192.168.1.0</ScopeId>
-        <Name>neolink.lan</Name>
+        <ScopeId>192.168.174.0</ScopeId>
+        <Name>LAN NeoLink (maquette)</Name>
         <SubnetMask>255.255.255.0</SubnetMask>
-        <StartRange>192.168.1.20</StartRange>
-        <EndRange>192.168.1.120</EndRange>
+        <StartRange>192.168.174.100</StartRange>
+        <EndRange>192.168.174.200</EndRange>
         <LeaseDuration>8.00:00:00</LeaseDuration>
         <State>Active</State>
         <Type>Dhcp</Type>
@@ -705,7 +705,7 @@
         <NapEnable>false</NapEnable>
         <Delay>0</Delay>
         <NapProfile />
-        <Description />
+        <Description>Postes du siège</Description>
         <ActivatePolicies>true</ActivatePolicies>
         <SuperScopeName />
         <OptionValues>
@@ -734,6 +734,15 @@
             <UserClass />
           </OptionValue>
         </OptionValues>
+        <Reservations>
+          <Reservation>
+            <Name>PC01</Name>
+            <IPAddress>192.168.174.20</IPAddress>
+            <ClientId>52-54-00-aa-74-20</ClientId>
+            <Type>Both</Type>
+            <Description>Poste client de la maquette</Description>
+          </Reservation>
+        </Reservations>
       </Scope>
     </Scopes>
   </IPv4>

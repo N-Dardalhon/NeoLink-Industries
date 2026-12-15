@@ -1,4 +1,4 @@
-# Export de la configuration de SRVDC1 pour le dépôt GitHub (lecture seule, aucun secret exporté)
+﻿# Export de la configuration de SRVDC1 pour le dépôt GitHub (lecture seule, aucun secret exporté)
 $ErrorActionPreference = 'Continue'
 $D = 'C:\Windows\Temp\export-depot'
 Remove-Item $D -Recurse -Force -ErrorAction SilentlyContinue

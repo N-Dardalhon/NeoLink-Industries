@@ -1,2 +1,2 @@
-﻿"ScopeId";"SubnetMask";"StartRange";"EndRange";"ActivatePolicies";"Delay";"Description";"LeaseDuration";"MaxBootpClients";"Name";"NapEnable";"NapProfile";"State";"SuperscopeName";"Type";"PSComputerName"
-"192.168.1.0";"255.255.255.0";"192.168.1.20";"192.168.1.120";"True";"0";"";"8.00:00:00";"4294967295";"neolink.lan";"False";"";"Active";"";"Dhcp";
+﻿"ScopeId";"SubnetMask";"Name";"Description";"StartRange";"EndRange";"LeaseDuration";"State"
+"192.168.174.0";"255.255.255.0";"LAN NeoLink (maquette)";"Postes du siège";"192.168.174.100";"192.168.174.200";"8.00:00:00";"Active"

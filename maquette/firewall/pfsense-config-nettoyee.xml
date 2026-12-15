@@ -112,7 +112,6 @@
 	<staticroutes />
 	<dhcpd>
 		<lan>
-			<enable />
 			<range>
 				<from>192.168.174.240</from>
 				<to>192.168.174.249</to>
@@ -778,8 +777,8 @@
 	<vlans />
 	<qinqs />
 	<revision>
-		<time>1796897068</time>
-		<description>(system): NEOLINK livrable 2 : web LAN limite a Internet, LAN -&amp;gt; WEB01 443, NTP pour SRV-AD</description>
+		<time>1797327881</time>
+		<description>(system): NEOLINK : DHCP du LAN confié à SRVDC1</description>
 		<username>(system)</username>
 	</revision>
 	<gateways>

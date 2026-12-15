@@ -1,4 +1,4 @@
-# Export de l'annuaire (OU, groupes, comptes, délégation) et des liaisons de GPO, sans aucun secret
+﻿# Export de l'annuaire (OU, groupes, comptes, délégation) et des liaisons de GPO, sans aucun secret
 $D = 'C:\Windows\Temp\export-ad'; Remove-Item $D -Recurse -Force -ErrorAction SilentlyContinue; New-Item -ItemType Directory $D | Out-Null
 $enc = @{ Delimiter = ';'; Encoding = 'UTF8'; NoTypeInformation = $true }
 $dom = (Get-ADDomain).DistinguishedName
