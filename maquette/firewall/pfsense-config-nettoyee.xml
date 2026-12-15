@@ -64,6 +64,29 @@
 		<language>en_US</language>
 		<dnsallowoverride />
 		<dns1host />
+		<authserver>
+			<refid>6b2115522b87b</refid>
+			<type>ldap</type>
+			<name>NeoLink AD</name>
+			<host>srvdc1.neolink.intra</host>
+			<ldap_port>636</ldap_port>
+			<ldap_urltype>SSL/TLS Encrypted</ldap_urltype>
+			<ldap_caref>global</ldap_caref>
+			<ldap_protver>3</ldap_protver>
+			<ldap_timeout>25</ldap_timeout>
+			<ldap_scope>subtree</ldap_scope>
+			<ldap_basedn>DC=neolink,DC=intra</ldap_basedn>
+			<ldap_authcn>OU=NEOLINK,DC=neolink,DC=intra</ldap_authcn>
+			<ldap_extended_enabled>yes</ldap_extended_enabled>
+			<ldap_extended_query>memberOf=CN=GG_VPN,OU=Groupes,OU=NEOLINK,DC=neolink,DC=intra</ldap_extended_query>
+			<ldap_binddn>CN=svc-vpn,OU=Comptes-Service,OU=NEOLINK,DC=neolink,DC=intra</ldap_binddn>
+			<ldap_bindpw>[SECRET RETIRÉ]</ldap_bindpw>
+			<ldap_attr_user>samAccountName</ldap_attr_user>
+			<ldap_attr_group>cn</ldap_attr_group>
+			<ldap_attr_member>memberOf</ldap_attr_member>
+			<ldap_attr_groupobj>group</ldap_attr_groupobj>
+			<ldap_template>msad</ldap_template>
+		</authserver>
 	</system>
 	<interfaces>
 		<wan>
@@ -190,6 +213,22 @@
 		</rule>
 	</nat>
 	<filter>
+		<rule>
+			<type>pass</type>
+			<interface>wan</interface>
+			<ipprotocol>inet</ipprotocol>
+			<tracker>1764503001</tracker>
+			<log />
+			<source>
+				<any />
+			</source>
+			<destination>
+				<network>wanip</network>
+				<port>1194</port>
+			</destination>
+			<descr>VPN - OpenVPN des salariés nomades (UDP 1194)</descr>
+			<protocol>udp</protocol>
+		</rule>
 		<rule>
 			<type>pass</type>
 			<interface>lan</interface>
@@ -601,6 +640,34 @@
 			<descr>DMZ - Tout le reste est refuse (refus par defaut journalise)</descr>
 			<log />
 		</rule>
+		<rule>
+			<type>pass</type>
+			<interface>openvpn</interface>
+			<ipprotocol>inet</ipprotocol>
+			<tracker>1764503002</tracker>
+			<log />
+			<source>
+				<address>10.30.0.0/24</address>
+			</source>
+			<destination>
+				<network>lan</network>
+			</destination>
+			<descr>VPN - Nomades authentifiés (GG_VPN) vers le LAN</descr>
+		</rule>
+		<rule>
+			<type>block</type>
+			<interface>openvpn</interface>
+			<ipprotocol>inet</ipprotocol>
+			<tracker>1764503003</tracker>
+			<log />
+			<source>
+				<any />
+			</source>
+			<destination>
+				<any />
+			</destination>
+			<descr>VPN - Tout le reste est refusé (journalisé)</descr>
+		</rule>
 	</filter>
 	<shaper />
 	<ipsec />
@@ -761,7 +828,46 @@
 		<sequence>system_information:col1:open:0,disks:col1:open:0,netgate_services_and_support:col2:open:0,interfaces:col2:open:0</sequence>
 		<period>10</period>
 	</widgets>
-	<openvpn />
+	<openvpn>
+		<openvpn-server>
+			<vpnid>1</vpnid>
+			<mode>server_user</mode>
+			<authmode>NeoLink AD</authmode>
+			<protocol>UDP4</protocol>
+			<dev_mode>tun</dev_mode>
+			<interface>wan</interface>
+			<ipaddr />
+			<local_port>1194</local_port>
+			<description>VPN nomades NeoLink</description>
+			<custom_options />
+			<tls>[SECRET RETIRÉ]</tls>
+			<tls_type>crypt</tls_type>
+			<tlsauth_keydir>default</tlsauth_keydir>
+			<caref>6b2115522b81a</caref>
+			<crlref />
+			<certref>6b2115522b859</certref>
+			<dh_length>none</dh_length>
+			<ecdh_curve>none</ecdh_curve>
+			<cert_depth>1</cert_depth>
+			<digest>SHA256</digest>
+			<data_ciphers>AES-256-GCM,AES-128-GCM,CHACHA20-POLY1305</data_ciphers>
+			<data_ciphers_fallback>AES-256-CBC</data_ciphers_fallback>
+			<tunnel_network>10.30.0.0/24</tunnel_network>
+			<local_network>192.168.174.0/24</local_network>
+			<topology>subnet</topology>
+			<allow_compression>no</allow_compression>
+			<compression />
+			<dns_domain>neolink.intra</dns_domain>
+			<dns_server1>192.168.174.11</dns_server1>
+			<username_as_common_name>enabled</username_as_common_name>
+			<ping_method>keepalive</ping_method>
+			<keepalive_interval>10</keepalive_interval>
+			<keepalive_timeout>60</keepalive_timeout>
+			<create_gw>both</create_gw>
+			<verbosity_level>1</verbosity_level>
+			<inactive_seconds>300</inactive_seconds>
+		</openvpn-server>
+	</openvpn>
 	<dnshaper />
 	<unbound>
 		<enable />
@@ -773,12 +879,17 @@
 		<dnssecstripped />
 		<qname-minimisation />
 		<forwarding />
+		<domainoverrides>
+			<domain>neolink.intra</domain>
+			<ip>192.168.174.11</ip>
+			<descr>Domaine AD : résolu par SRVDC1</descr>
+		</domainoverrides>
 	</unbound>
 	<vlans />
 	<qinqs />
 	<revision>
-		<time>1797327881</time>
-		<description>(system): NEOLINK : DHCP du LAN confié à SRVDC1</description>
+		<time>1797330353</time>
+		<description>(system): NEOLINK : LDAPS via le magasin de confiance (NeoLink-CA)</description>
 		<username>(system)</username>
 	</revision>
 	<gateways>
@@ -809,6 +920,14 @@
 		<crt>LS0tLS1CRUdJTiBDRVJUSUZJQ0FURS0tLS0tCk1JSUViekNDQTFlZ0F3SUJBZ0lJRE1OWEExNUJFbEF3RFFZSktvWklodmNOQVFFTEJRQXdWakUwTURJR0ExVUUKQ2hNcmNHWlRaVzV6WlNCSFZVa2daR1ZtWVhWc2RDQlRaV3htTFZOcFoyNWxaQ0JEWlhKMGFXWnBZMkYwWlRFZQpNQndHQTFVRUF4TVZjR1pUWlc1elpTMDJZakJrTnpRM1lqZGpNMlkxTUI0WERUSTJNVEV6TURFek1EUTFPVm9YCkRUSTNNRFl4T0RFek1EUTFPVm93VmpFME1ESUdBMVVFQ2hNcmNHWlRaVzV6WlNCSFZVa2daR1ZtWVhWc2RDQlQKWld4bUxWTnBaMjVsWkNCRFpYSjBhV1pwWTJGMFpURWVNQndHQTFVRUF4TVZjR1pUWlc1elpTMDJZakJrTnpRMwpZamRqTTJZMU1JSUJJakFOQmdrcWhraUc5dzBCQVFFRkFBT0NBUThBTUlJQkNnS0NBUUVBNXh2ZUlCY3VLL2gzCndtcXprVG42VFZLc0s0ZHZyWm13cDVSUWwzdExnVDdvR1N6R05VYVdMUjBkMlBqbDVqTDBjNjVpWjY0alN3QnAKQW82WENNenFDQzZiZlY2NldybmZPUGhKVFE2VGVRNTVqazB6Y0FXYWk5eWpTRlc2WlFjMGNxd0hDR2ZXZE9OUApkY0JVWlJpd2tQYUh5TmtSL0tISUZ1ZHQ5eXVVRC8xaUdTc2NwcHg1Wk5reWJBYnNBQXV5RVR6VjlyNkNMZlhICnlJZVUrMGtDajRJejZnZ1dMUE9pbzNHWnYxM1ViUUZZYzN1d1loTTdJRElRUHBSOEdVdkNFWHJTTjkvVS84K1gKc1hDYVJpdG83Q2hPSjRIencyZUZzL3Y1S2hFQndLTjkvSnNWKytOOUFmZWtlS2tuOXJaSXJqYkM0SG5hUkVWNwp6UDNTckFFS3dRSURBUUFCbzRJQlB6Q0NBVHN3Q1FZRFZSMFRCQUl3QURBUkJnbGdoa2dCaHZoQ0FRRUVCQU1DCkJrQXdDd1lEVlIwUEJBUURBZ1dnTURNR0NXQ0dTQUdHK0VJQkRRUW1GaVJQY0dWdVUxTk1JRWRsYm1WeVlYUmwKWkNCVFpYSjJaWElnUTJWeWRHbG1hV05oZEdVd0hRWURWUjBPQkJZRUZFeWlmaUxwZFBOekIxc0ZBQjFMNzNRRwptV0NYTUc4R0ExVWRJd1JvTUdhaFdxUllNRll4TkRBeUJnTlZCQW9USzNCbVUyVnVjMlVnUjFWSklHUmxabUYxCmJIUWdVMlZzWmkxVGFXZHVaV1FnUTJWeWRHbG1hV05oZEdVeEhqQWNCZ05WQkFNVEZYQm1VMlZ1YzJVdE5tSXcKWkRjME4ySTNZek5tTllJSURNTlhBMTVCRWxBd0p3WURWUjBsQkNBd0hnWUlLd1lCQlFVSEF3RUdDQ3NHQVFVRgpCd01DQmdnckJnRUZCUWdDQWpBZ0JnTlZIUkVFR1RBWGdoVndabE5sYm5ObExUWmlNR1EzTkRkaU4yTXpaalV3CkRRWUpLb1pJaHZjTkFRRUxCUUFEZ2dFQkFJOHl4TUVRUUZNcXdmR285cFRPZDE2K29ESlN5N0NiaGRSL2Njc3UKZVN4Q05rZjM4Sjd4OUtwbGVXOGtDMjdCUE41SHpqVkpabXc2TVFkcUFMRjRoTXpSSUNLU1dnT09jdFVuWTRRTgo0L0VmL3pHSUk4QVNxQVhOUmM5cDRWbTFUWHlHQ2lnWFltMlM3cEpiYm5ZcG5paHJWaGFhdnhwZkwxYVhtQUtTCjRuanBkaDJFck5MSjBXclpNZE91QXJSdGJtbUJwYXYraGxjUGJhWkhaRkxzeHNBYnQrNTlZK2hweUU5QWhqRzAKZG95VHlJVnh5REZ1UEx3U2RacnVhZDh5NVNacmFxMjMya3l5NGVBQk15Q1ZJMjhQaGUzUHlkMDE1Q0VSRy96MgpaamdzTnQxRjQyMVJFZXpYZ09jL0NweFFDU1VmUlN3Z0xjYk5INXMrWlVPM3BBST0KLS0tLS1FTkQgQ0VSVElGSUNBVEUtLS0tLQo=</crt>
 		<prv>[SECRET RETIRÉ]</prv>
 	</cert>
+	<cert>
+		<refid>6b2115522b859</refid>
+		<descr>VPN fw01 (NeoLink-CA)</descr>
+		<type>server</type>
+		<caref>6b2115522b81a</caref>
+		<crt>LS0tLS1CRUdJTiBDRVJUSUZJQ0FURS0tLS0tDQpNSUlHelRDQ0JMV2dBd0lCQWdJVGVnQUFBQVJYVVdGUTZ5OGI3d0FBQUFBQUJEQU5CZ2txaGtpRzl3MEJBUXNGDQpBREEvTVFzd0NRWURWUVFHRXdKR1VqRWJNQmtHQTFVRUNoTVNUbVZ2VEdsdWF5QkpibVIxYzNSeWFXVnpNUk13DQpFUVlEVlFRREV3cE9aVzlNYVc1ckxVTkJNQjRYRFRJMk1USXhOVEV3TVRFek9Gb1hEVEk0TVRJeE5ERXdNVEV6DQpPRm93UnpFTE1Ba0dBMVVFQmhNQ1JsSXhHekFaQmdOVkJBb1RFazVsYjB4cGJtc2dTVzVrZFhOMGNtbGxjekViDQpNQmtHQTFVRUF4TVNabmN3TVM1dVpXOXNhVzVyTG1sdWRISmhNSUlCb2pBTkJna3Foa2lHOXcwQkFRRUZBQU9DDQpBWThBTUlJQmlnS0NBWUVBcU1kWHFzVVBySGd6dkRmNlo3SzczNVRTTy91U0VGSWVRdE0wT0JEREkvTWJhQ1FoDQphVmY4MS9QamVjNFJsbTkzY3VKSUl2UXA3OTFqTmsxcENzS20wa3UrVjc0eUlzbFRqM2t5L0hod1RwVWZrUzV4DQozOWVxWHh6MUt5dWJtM2U4MzVoNlRwNVBZQjZJbTNKMGplQkFIVDJaZnRVM3NtNlJjcUd5K29tdmNlRTRicWlRDQpKZnlFVTFkdDNnSC9zNStIcHp2N21QLzJSb3Z1bkdsYzJSSVF3Q2V1Ly8rSEd1ZzAzVVQ3YmJiNEZCaVIyQXhNDQpyVGthUFpGSzhkVXhXbVRobGNJQTdMTTcwVzIvampEYjlOVEMvUEhPTWk3YjEzM203aER6TVE3QkY4dkVUVFZQDQpOSHJqRzNOcTJKUnkxZmF4N0hoM3haa1FGZ2VmQWFxUGFCV0pGNThxNTFaSGxIOGRFREZwNGJMck5HSTJCZjVCDQpPUWdFL2R6R3pzYXhUNW9wbGhPT1FwWThJSjBMNnNnQ3pMMWdqRDJnYnRxcXBZZytoYlRlMmVxSy9wcDJGZVdrDQpmdkF2RmJGcTBuUUphaWpYUTgrOSttU0Z6d0xLZzlXZThZemMrQlR3WXVXc1ZubW1pSXFVcGNjeVIwcGNKdlVuDQovMWwvL21MY0gvOWRXV2Y3QWdNQkFBR2pnZ0k0TUlJQ05EQVRCZ05WSFNVRUREQUtCZ2dyQmdFRkJRY0RBVEFkDQpCZ05WSFJFRUZqQVVnaEptZHpBeExtNWxiMnhwYm1zdWFXNTBjbUV3SFFZRFZSME9CQllFRkpPdEN2TU5zczZVDQpTTGFTekh1cWNSQ0hua3VHTUI4R0ExVWRJd1FZTUJhQUZMMitCSjRIR2pnR014dVJhaHFiQjlGZHN1b0lNSUhKDQpCZ05WSFI4RWdjRXdnYjR3Z2J1Z2diaWdnYldHZ2JKc1pHRndPaTh2TDBOT1BVNWxiMHhwYm1zdFEwRXNRMDQ5DQpVMUpXUkVNeExFTk9QVU5FVUN4RFRqMVFkV0pzYVdNbE1qQkxaWGtsTWpCVFpYSjJhV05sY3l4RFRqMVRaWEoyDQphV05sY3l4RFRqMURiMjVtYVdkMWNtRjBhVzl1TEVSRFBXNWxiMnhwYm1zc1JFTTlhVzUwY21FL1kyVnlkR2xtDQphV05oZEdWU1pYWnZZMkYwYVc5dVRHbHpkRDlpWVhObFAyOWlhbVZqZEVOc1lYTnpQV05TVEVScGMzUnlhV0oxDQpkR2x2YmxCdmFXNTBNSUcrQmdnckJnRUZCUWNCQVFTQnNUQ0JyakNCcXdZSUt3WUJCUVVITUFLR2daNXNaR0Z3DQpPaTh2TDBOT1BVNWxiMHhwYm1zdFEwRXNRMDQ5UVVsQkxFTk9QVkIxWW14cFl5VXlNRXRsZVNVeU1GTmxjblpwDQpZMlZ6TEVOT1BWTmxjblpwWTJWekxFTk9QVU52Ym1acFozVnlZWFJwYjI0c1JFTTlibVZ2YkdsdWF5eEVRejFwDQpiblJ5WVQ5alFVTmxjblJwWm1sallYUmxQMkpoYzJVL2IySnFaV04wUTJ4aGMzTTlZMlZ5ZEdsbWFXTmhkR2x2DQpia0YxZEdodmNtbDBlVEFoQmdrckJnRUVBWUkzRkFJRUZCNFNBRmNBWlFCaUFGTUFaUUJ5QUhZQVpRQnlNQTRHDQpBMVVkRHdFQi93UUVBd0lGb0RBTkJna3Foa2lHOXcwQkFRc0ZBQU9DQWdFQWRrMVBON1pQZ2g5WVdTcnprSjJHDQpVYTBaUmpNSWJJNkpQeXJVdzFIVWlRYVEwa3NEaVplZnBDK0ZjaUVPZlpTNHJkWFZtSU1VY0dDNlpDTkhrQm1tDQpEQU1zN3FwZk1kclVpcTJiVjd0Rkl2ajZzWmp3VkRIblprY0NGQ0JVL2swWjdQbFRsdGVMRkFoYjFTTnUvSlV0DQpVL0JRekhJdkJiT2k1T1NRR1MxWHZpeGlsZ1QvTUw2U0hzSERPNWU2b3FXWE5NcTdmM0NPL1F4SmxweVI5VVNaDQppL2lrdWszR3plNVQyTnhZWE4rY2NyaFlQT1JvRVNnRUJyRmExYVlmV3BQN3lSU3N5REczZDFydEgrMGRVSEl4DQpMZUQ3YzE1c2tVeXdZVTdoV0F1Y3FnTDVrMmkwMytFSXE4WXkxcFdBNTFESThXUThZVllQUTE1N0lWcW1YV1hCDQpZRDVCdHJBdU1mbEJLbitpc1BkcXd3MGY1ZHRjUUlzSml4a3hmc1k3NExCYktRME1KRGEvMWVHYzBGMlNaS2hoDQpYTzZ4STl3dkxyd3dxSlAvU2kvU1Evd1JodDI3Uk1sd1hSMUVGOTlrbm1jRmM1NnVhbmNiODJoQ0ZIUlYxZnk4DQpZYTFoeHB6clFCS0IwbEdxTmZXSHdnMm1wTGlhdERpS0d2bitaOXB3K2x6ZllvWmtzK2hHMHRGTVJsYTA4c1JYDQp2R2hBVGFrSjE5TU1BSmJlbHU1NEhvNGROeUlCMUZVYThMZVBIYVhMQXBGeHJ2WVRvVktqSnlZbm5Wakp5UE9xDQpScndYa1R0aHdnd0syclhrVUNQaGhvUlFWVDJSMHZBRkx4S0M0eG05eHNocHdoNU5QcFZaNnZsV2E2Z2E1bHhRDQpacU9IN0hZaXB3Y1g3bnJjejdRckpHdz0NCi0tLS0tRU5EIENFUlRJRklDQVRFLS0tLS0NCg==</crt>
+		<prv>[SECRET RETIRÉ]</prv>
+	</cert>
 	<installedpackages>
 		<package>
 			<name>System Patches</name>
@@ -824,4 +943,11 @@
 			<url>/system_patches.php</url>
 		</menu>
 	</installedpackages>
+	<ca>
+		<refid>6b2115522b81a</refid>
+		<descr>NeoLink-CA (AD CS)</descr>
+		<trust>enabled</trust>
+		<randomserial>disabled</randomserial>
+		<crt>LS0tLS1CRUdJTiBDRVJUSUZJQ0FURS0tLS0tCk1JSUZXVENDQTBHZ0F3SUJBZ0lRUGRpSzlxMElzSTVOVkRjKzluWHlQekFOQmdrcWhraUc5dzBCQVFzRkFEQS9NUXN3Q1FZRFZRUUcNCkV3SkdVakViTUJrR0ExVUVDaE1TVG1WdlRHbHVheUJKYm1SMWMzUnlhV1Z6TVJNd0VRWURWUVFERXdwT1pXOU1hVzVyTFVOQk1CNFgNCkRUSTJNVEl4TlRFd01Ea3pObG9YRFRNMk1USXhOVEV3TVRrek5Wb3dQekVMTUFrR0ExVUVCaE1DUmxJeEd6QVpCZ05WQkFvVEVrNWwNCmIweHBibXNnU1c1a2RYTjBjbWxsY3pFVE1CRUdBMVVFQXhNS1RtVnZUR2x1YXkxRFFUQ0NBaUl3RFFZSktvWklodmNOQVFFQkJRQUQNCmdnSVBBRENDQWdvQ2dnSUJBTEM0VThTOUZ0RUZRaHM3eXFNNE1UT213TEY1dy81Wm52SnF0b1k5T3JvcnRsb3RHV1NtTXlucVBmZnINCmo5a0hRc002M0laejNvek5LNEphaGl4WWVjMTdtUjE5VU0vbXBSY3lBb2pMMjlEYjBNdjFTYWdOeE9UUkpEMmtSMmlyRGhDNlZDK3INCi94d2hjNndJYUxTckpkQ2FqUWVxQ2xNS0ZsYkw0T0ttaG9TTWNObG1xRTd5MHgxRVpoRFFGRCtTTkJKaXY3RTM1WlJweEk0ek1DekUNCnk3bmZJSUw2NEJCL1lyODJ2SXppVVhCb2x6M1IxR0p2bnpKTFAyY1BRKzdiWk82b3I5Z3JMbDhzNitsL01pY0QrWWtJUXpRTi9DNysNCjZqYkozdlgyYzBZS0pTcWJBY0tQdUtaVXVidzlBOEhUNG5nczQzSWtkdmg3UkZQVlg4UHo5eWRqWjFxOHF5N3NoUi9YU21WNWswOEoNClZBTXRzckxMMGdUcUhsSWdkUC9xajMrQWlCY1AzaXZlQ0hRa1hIT0JVUGNQU2lZY2pSbXd5WTZVaFp6SlZLaSs5WG0wMWIwNWRGVWkNCkV5anF0RGtTUVFpVjF0dW5zVkhyZnliVW13MFFuSUFEOG54dkZibkpZUkFhQXM4UkUxSS9nL3psbFBCbFpGTnhyTkpycWRzWmgrcm4NClhvRTZMZHlaMGp1S0J3U1lCRkhPMzhyaCtJMm9JTDBDR3ozN2NQQW1YMnB3WEJkdlF1aVUyc0hHdW5LRWtkamdMUVVBc24zNUh2M1YNClVrTk1NaEpYMWFvbCtVSDBDWnFsVWt1cEtpWGRnNVRmTEZiUGpkOFRkeTFZbjY4eTdtZmJZNDhDV1F6TkhmSWxXRjhOL2NVeHdCNC8NCit4dklrKzBjZFY5TGxieWhBZ01CQUFHalVUQlBNQXNHQTFVZER3UUVBd0lCaGpBUEJnTlZIUk1CQWY4RUJUQURBUUgvTUIwR0ExVWQNCkRnUVdCQlM5dmdTZUJ4bzRCak1ia1dvYW13ZlJYYkxxQ0RBUUJna3JCZ0VFQVlJM0ZRRUVBd0lCQURBTkJna3Foa2lHOXcwQkFRc0YNCkFBT0NBZ0VBZHlQdXM3bXhYOEV5YWg0VnlxcnE5ZFdqZmp6ejRMS005T2d0Ymk5WitpSlpDcjU3SGI4d2x1d1h6LzlqMHlvZGZWTjcNCjRzL3hQTnp5Smx6Slk4THZrNzJwLzhxeE96RjZ5Wm10YUQzNUd0Z3BkYUszVTI1Vlc5NGVNclNwSi8vdVNHbmk1VEIvMjJqd0VMdzcNCnJzZFkrZFB1bk5haUxDa3I5a0Vhb1BsdW1RbWxEemlyUXcvb1lwc0t1NjVwU0VtaVhnb3ZKdUxNUHZWK3QzY1BvRXI3WkVDdlRoTWQNCm03WURDWVUzNmxRb2Y2SlZybm1ab2VhWkthbVN5TFFKU1BKeVJOSWZIZ04xcmw1RTVqRzR0VGpwWGduL2xiUzFSeFZOY3JIai82TEQNCkt6ZGh5cUdWTXdiRGVvaFJyczV6RUdkZEZpM0FibXlCV3VTWHA4aGl6UVRsSmNhdkxtaG94WkJzS2RHMHJncHpPUWFmNGIyMFFUYjINCkFBRTc5RlIvejZ6WjI0MzU5c2REbE1RL20waFVUb3g2eHpvVGd6THphUTlic1M4eVVndXZTNktINFAxQzUzeWtPNEhoenRXMkU3em4NCmVyQ3ltZlpIUjRkS0tML1pvRHJzN3hOTlRPdkVPa1YzUnlOY3dnZmRvUTRsd3R6Wk1EUkhrZEtYUWZwT1djQzBVMFNKUUovcGJGRC8NClRtM3A0QnVzVjYzSTBWazkvSkcvOFZ3eDJtU0kzZGZvaSsrMlZnTGgwWVUybk9UaTQxSzV6QmxleE0wb1dOa2J3L1ptTXp2TE8wWGoNCjNDeGR2aFBsenQ1RUQxUFVkYy9TTi8wUzEzbnhiOG9OSUdCRnZoNVpxeTI0amVBdW9PT1hPa2dhcjdhbVRNaTZaWFFBOFFLc3J4S1INCjFvSVlpL009Ci0tLS0tRU5EIENFUlRJRklDQVRFLS0tLS0K</crt>
+	</ca>
 </pfsense>

@@ -13,9 +13,9 @@ un serveur web en DMZ et une supervision Zabbix en conteneurs. Il contient les e
 
 | VM | Rôle | Système | Adresse IP |
 |---|---|---|---|
-| **FW02** (nom d’hôte `fw01.neolink.intra`) | Pare-feu à 4 zones, NAT, résolveur DNS, DHCP de la zone VISITEURS uniquement, SNMP | pfSense CE 2.9.2 | WAN : DHCP (NAT de l’hyperviseur)<br>LAN : 192.168.174.254/24<br>VISITEURS : 192.168.99.1/24<br>DMZ : 172.16.0.254/24 |
-| **SRVDC1** | Contrôleur du domaine `neolink.intra` (5 rôles FSMO), DNS, DHCP du LAN, serveur de fichiers (DFS, NTFS, FSRM), source de temps, agent Zabbix 2 | Windows Server 2022 | 192.168.174.11 |
-| **SRV-SUP** | Supervision Zabbix 7.0 LTS (PostgreSQL 16, serveur, web) et intranet nginx, en conteneurs Docker ; SNMP v3 ; scripts Bash planifiés | Ubuntu Server 24.04 LTS | 192.168.174.25 |
+| **FW02** (nom d’hôte `fw01.neolink.intra`) | Pare-feu à 4 zones, NAT, résolveur DNS, DHCP de la zone VISITEURS uniquement, SNMP, **VPN OpenVPN** des nomades (clients 10.30.0.0/24) | pfSense CE 2.9.2 | WAN : DHCP (NAT de l’hyperviseur)<br>LAN : 192.168.174.254/24<br>VISITEURS : 192.168.99.1/24<br>DMZ : 172.16.0.254/24 |
+| **SRVDC1** | Contrôleur du domaine `neolink.intra` (5 rôles FSMO), DNS, DHCP du LAN, autorité de certification **NeoLink-CA** (AD CS), serveur de fichiers (DFS, NTFS, FSRM), source de temps, agent Zabbix 2 | Windows Server 2022 | 192.168.174.11 |
+| **SRV-SUP** | Supervision Zabbix 7.0 LTS (PostgreSQL 16, serveur, web) et intranet nginx en **HTTPS** (certificat NeoLink-CA), en conteneurs Docker ; SNMP v3 ; scripts Bash planifiés | Ubuntu Server 24.04 LTS | 192.168.174.25 |
 | **PC01** | Poste client du domaine (2e carte sur VISITEURS pour les tests) | Windows 11 Entreprise LTSC 2024 | 192.168.174.20 |
 | **WEB01** | Site vitrine HTTPS publié par redirection WAN:443 | Alpine Linux 3.24 + nginx | 172.16.0.10 (DMZ) |
 
@@ -34,10 +34,11 @@ Réseaux : **LAN** 192.168.174.0/24 · **VISITEURS** 192.168.99.0/24 (Internet s
 | `maquette/dns/` | Zones, enregistrements des zones `neolink.intra`, `_msdcs` et inverse, redirecteur (vers pfSense) |
 | `maquette/dhcp/` | Export du serveur DHCP de SRVDC1 : étendue du LAN 192.168.174.100 à .200, options (passerelle .254, DNS .11, suffixe neolink.intra), réservation de PC01 |
 | `maquette/fichiers/` | Partages (ABE), espace de noms DFS `\\neolink.intra\Partages`, droits NTFS, quotas et filtrage FSRM |
-| `maquette/firewall/` | Configuration pfSense nettoyée (26 règles : LAN 15, VISITEURS 5, DMZ 5, WAN 1 ; 1 redirection NAT) et scripts PHP qui l’ont construite |
+| `maquette/firewall/` | Configuration pfSense nettoyée (LAN, VISITEURS, DMZ, WAN et OpenVPN ; 1 redirection NAT), nettoyée de ses secrets par `scripts/bash/nettoyer-config-pfsense.py` et scripts PHP qui l’ont construite |
 | `maquette/docker/` | `compose.yaml` de Zabbix, modèle de `.env`, conteneurs, réglages SNMP v3 et crontab de SRV-SUP |
 | `maquette/zabbix/` | Export des 3 hôtes supervisés (modèles, scénario web, éléments), 140 déclencheurs, tableau de bord NeoLink, script de configuration par l’API |
-| `maquette/vpn/`, `maquette/pki/` | Prévus pour la boucle 8 (voir le LISEZMOI de chaque dossier) |
+| `maquette/pki/` | PKI interne **NeoLink-CA** (AD CS) : certificat public de l’autorité, certificats émis (intranet, VPN), vérifications |
+| `maquette/vpn/` | **OpenVPN** sur pfSense : authentification AD en LDAPS (groupe GG_VPN), certificat serveur NeoLink-CA, profil client sans clé, tests |
 | `scripts/powershell/` | Construction et administration de l’AD : promotion du DC, OU/groupes/comptes, GPO, partages AGDLP, DFS, FSRM, Zabbix ; arrivées/départs depuis un CSV (B07) |
 | `scripts/bash/` | Serveur web de la DMZ, contrôle et sauvegarde planifiés sur SRV-SUP (B07) |
 | `scripts/deploiement/` | Création des VM (installation Windows sans intervention, cloud-init d’Ubuntu), pilotage à distance (`lab.sh`), export VMware |
@@ -46,6 +47,7 @@ Réseaux : **LAN** 192.168.174.0/24 · **VISITEURS** 192.168.99.0/24 (Internet s
 ## Exigences et vérifications
 - **Pare-feu (B05)** : refus par défaut journalisé, console réservée à SRV-AD, DNS public bloqué, visiteurs isolés, DMZ sans accès au LAN, 12 flux testés conformes. Détails : `documentation/workshops/55-workshop-pfsense.md`.
 - **Supervision (B06)** : exigences S1 à S8 couvertes, pannes croisées retrouvées dans Zabbix. Détails : `documentation/workshops/67-workshop-zabbix.md`.
+- **PKI et VPN (B08)** : NeoLink-CA émet les certificats de l’intranet et du VPN ; un salarié de GG_VPN se connecte depuis Internet et atteint SRVDC1 et l’intranet en HTTPS ; un salarié hors groupe est refusé. Détails : `maquette/pki/` et `maquette/vpn/`.
 - **Automatisation (B07)** : 13 arrivants traités depuis un CSV (9 créés, 3 erreurs détectées, 1 doublon ignoré, script relançable sans effet). Détails : `documentation/workshops/70-workshop-b07.md`.
 
 ## Remarques

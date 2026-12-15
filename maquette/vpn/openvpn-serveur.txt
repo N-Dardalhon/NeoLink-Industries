@@ -1,0 +1,34 @@
+# Serveur OpenVPN (extrait de la configuration pfSense nettoyée)
+description              VPN nomades NeoLink
+mode                     server_user
+authmode                 NeoLink AD
+protocol                 UDP4
+interface                wan
+local_port               1194
+dev_mode                 tun
+tls_type                 crypt
+data_ciphers             AES-256-GCM,AES-128-GCM,CHACHA20-POLY1305
+digest                   SHA256
+tunnel_network           10.30.0.0/24
+local_network            192.168.174.0/24
+topology                 subnet
+dns_domain               neolink.intra
+dns_server1              192.168.174.11
+username_as_common_name  enabled
+
+# Serveur d'authentification (LDAPS vers SRVDC1)
+host                     srvdc1.neolink.intra
+ldap_port                636
+ldap_urltype             SSL/TLS Encrypted
+ldap_caref               global
+ldap_basedn              DC=neolink,DC=intra
+ldap_authcn              OU=NEOLINK,DC=neolink,DC=intra
+ldap_extended_query      memberOf=CN=GG_VPN,OU=Groupes,OU=NEOLINK,DC=neolink,DC=intra
+ldap_binddn              CN=svc-vpn,OU=Comptes-Service,OU=NEOLINK,DC=neolink,DC=intra
+ldap_attr_user           samAccountName
+ldap_bindpw              [SECRET RETIRÉ]
+
+# Règles du pare-feu liées au VPN
+wan      pass   VPN - OpenVPN des salariés nomades (UDP 1194)
+openvpn  pass   VPN - Nomades authentifiés (GG_VPN) vers le LAN
+openvpn  block  VPN - Tout le reste est refusé (journalisé)

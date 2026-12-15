@@ -1,0 +1,18 @@
+subject=C=FR, O=NeoLink Industries, CN=intranet.neolink.intra
+issuer=C=FR, O=NeoLink Industries, CN=NeoLink-CA
+X509v3 Extended Key Usage: 
+    TLS Web Server Authentication
+X509v3 Subject Alternative Name: 
+    DNS:intranet.neolink.intra, DNS:srv-sup.neolink.intra
+notBefore=Dec 15 10:11:38 2026 GMT
+notAfter=Dec 14 10:11:38 2028 GMT
+
+subject=C=FR, O=NeoLink Industries, CN=fw01.neolink.intra
+issuer=C=FR, O=NeoLink Industries, CN=NeoLink-CA
+X509v3 Extended Key Usage: 
+    TLS Web Server Authentication
+X509v3 Subject Alternative Name: 
+    DNS:fw01.neolink.intra
+notBefore=Dec 15 10:11:38 2026 GMT
+notAfter=Dec 14 10:11:38 2028 GMT
+
