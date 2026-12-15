@@ -1,0 +1,34 @@
+services:
+  postgres-server:
+    image: postgres:16-alpine
+    env_file: .env
+    volumes:
+      - zbx-db:/var/lib/postgresql/data
+    restart: unless-stopped
+
+  zabbix-server:
+    image: zabbix/zabbix-server-pgsql:alpine-7.0-latest
+    env_file: .env
+    environment:
+      DB_SERVER_HOST: postgres-server
+    ports:
+      - "10051:10051"
+    depends_on:
+      - postgres-server
+    restart: unless-stopped
+
+  zabbix-web:
+    image: zabbix/zabbix-web-nginx-pgsql:alpine-7.0-latest
+    env_file: .env
+    environment:
+      DB_SERVER_HOST: postgres-server
+      ZBX_SERVER_HOST: zabbix-server
+      PHP_TZ: Europe/Paris
+    ports:
+      - "8080:8080"
+    depends_on:
+      - zabbix-server
+    restart: unless-stopped
+
+volumes:
+  zbx-db:

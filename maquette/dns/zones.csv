@@ -1,0 +1,8 @@
+﻿"ZoneName";"ZoneType";"IsDsIntegrated";"ReplicationScope";"IsReverseLookupZone"
+"_msdcs.neolink.intra";"Primary";"True";"Forest";"False"
+"0.in-addr.arpa";"Primary";"False";"None";"True"
+"127.in-addr.arpa";"Primary";"False";"None";"True"
+"174.168.192.in-addr.arpa";"Primary";"True";"Forest";"True"
+"255.in-addr.arpa";"Primary";"False";"None";"True"
+"neolink.intra";"Primary";"True";"Domain";"False"
+"TrustAnchors";"Primary";"True";"Forest";"False"

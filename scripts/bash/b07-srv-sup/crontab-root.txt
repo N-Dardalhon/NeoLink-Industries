@@ -1,0 +1,6 @@
+# Crontab de root sur SRV-SUP (question 21) : sudo crontab -e, puis vérifier avec sudo crontab -l
+# minute heure jour-du-mois mois jour-de-la-semaine commande
+# Contrôle toutes les 5 minutes, sans rien afficher (la trace est dans /var/log/neolink-controle.log)
+*/5 * * * * /opt/scripts/controle-sup.sh > /dev/null 2>&1
+# Sauvegarde de la base de Zabbix chaque jour à 2 h 30 (résultat dans /var/log/neolink-sauvegarde.log)
+30 2 * * * /opt/scripts/sauve-zabbix.sh

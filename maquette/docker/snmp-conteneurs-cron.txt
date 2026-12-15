@@ -1,0 +1,18 @@
+# /etc/snmp/snmpd.conf (lignes utiles)
+sysLocation    Sitting on the Dock of the Bay
+sysContact     Me <me@example.org>
+agentaddress udp:127.0.0.1:161,udp:192.168.174.25:161
+#rocommunity  public default -V systemonly
+#rocommunity6 public default -V systemonly
+rouser authPrivUser authpriv -V systemonly
+rouser zbxsup
+
+# Conteneurs (docker ps)
+intranet  nginx:alpine  0.0.0.0:80->80/tcp, [::]:80->80/tcp
+zabbix-zabbix-web-1  zabbix/zabbix-web-nginx-pgsql:alpine-7.0-latest  8081/tcp, 0.0.0.0:8080->8080/tcp, [::]:8080->8080/tcp, 8443/tcp
+zabbix-zabbix-server-1  zabbix/zabbix-server-pgsql:alpine-7.0-latest  0.0.0.0:10051->10051/tcp, [::]:10051->10051/tcp
+zabbix-postgres-server-1  postgres:16-alpine  5432/tcp
+
+# crontab de root
+*/5 * * * * /opt/scripts/controle-sup.sh > /dev/null 2>&1
+30 2 * * * /opt/scripts/sauve-zabbix.sh

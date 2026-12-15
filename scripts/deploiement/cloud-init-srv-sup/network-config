@@ -1,0 +1,8 @@
+version: 2
+ethernets:
+  lan:
+    match: {macaddress: "52:54:00:aa:74:25"}
+    set-name: eth0
+    addresses: [192.168.174.25/24]
+    routes: [{to: default, via: 192.168.174.254}]
+    nameservers: {addresses: [192.168.174.11, 192.168.174.2], search: [neolink.intra]}

@@ -1,0 +1,86 @@
+zabbix_export:
+  version: '7.0'
+  host_groups:
+    - uuid: e9048561173e4eedad3e990655588e2b
+      name: NeoLink
+  hosts:
+    - host: fw01
+      name: fw01
+      description: 'Pare-feu pfSense, supervise en SNMP v2c sans logiciel installe (S4)'
+      templates:
+        - name: 'ICMP Ping'
+        - name: 'PFSense by SNMP'
+      groups:
+        - name: NeoLink
+      interfaces:
+        - type: SNMP
+          ip: 192.168.174.254
+          port: '161'
+          details:
+            community: '[SECRET RETIRÉ]'
+          interface_ref: if1
+      macros:
+        - macro: '{$SNMP_COMMUNITY}'
+          type: SECRET_TEXT
+      inventory_mode: DISABLED
+    - host: SRV-SUP
+      name: SRV-SUP
+      description: 'Serveur de supervision Zabbix (Docker), supervise en SNMP v3 authPriv (S5)'
+      templates:
+        - name: 'Linux by SNMP'
+      groups:
+        - name: NeoLink
+      interfaces:
+        - type: SNMP
+          ip: 192.168.174.25
+          port: '161'
+          details:
+            version: SNMPV3
+            securityname: zbxsup
+            securitylevel: AUTHPRIV
+            authprotocol: SHA1
+            authpassphrase: '[SECRET RETIRÉ]'
+            privprotocol: AES128
+            privpassphrase: '[SECRET RETIRÉ]'
+          interface_ref: if1
+      httptests:
+        - name: Intranet
+          steps:
+            - name: Accueil
+              url: 'http://192.168.174.25/'
+              required: 'Intranet NeoLink'
+              status_codes: '200'
+      inventory_mode: DISABLED
+    - host: SRVDC1
+      name: SRVDC1
+      description: 'Controleur de domaine neolink.intra, agent Zabbix 2 (S2, S3, S7)'
+      templates:
+        - name: 'ICMP Ping'
+        - name: 'Windows by Zabbix agent'
+      groups:
+        - name: NeoLink
+      interfaces:
+        - ip: 192.168.174.11
+          interface_ref: if1
+      items:
+        - name: 'Journal Securite : ouvertures de session refusees (4625)'
+          type: ZABBIX_ACTIVE
+          key: 'eventlog[Security,,,,^4625$,,skip]'
+          value_type: LOG
+          trends: '0'
+          triggers:
+            - expression: 'count(/SRVDC1/eventlog[Security,,,,^4625$,,skip],5m)>=3'
+              name: 'SRVDC1 : ouvertures de session refusees en serie'
+              priority: AVERAGE
+              description: 'Au moins 3 evenements 4625 en 5 minutes : mot de passe errone repete ou tentative de force brute (S7).'
+              manual_close: 'YES'
+      macros:
+        - macro: '{$SERVICE.NAME.NOT_MATCHES}'
+          value: '^(?:RemoteRegistry|MMCSS|gupdate|SysmonLog|clr_optimization_v.+|sppsvc|gpsvc|Pml Driver HPZ12|Net Driver HPZ12|MapsBroker|IntelAudioService|Intel\(R\) TPM Provisioning Service|dbupdate|DoSvc|CDPUserSvc_.+|WpnUserService_.+|OneSyncSvc_.+|WbioSrvc|BITS|tiledatamodelsvc|GISvc|ShellHWDetection|TrustedInstaller|TabletInputService|CDPSvc|wuauserv|edgeupdate|cbdhsvc_.+|StateRepository)$'
+          description: 'Defaut du modele + StateRepository (service a la demande, faux positif sur SRVDC1)'
+      inventory_mode: DISABLED
+  triggers:
+    - expression: 'last(/SRV-SUP/web.test.fail[Intranet])<>0'
+      name: 'Intranet NeoLink : page indisponible ou incorrecte'
+      priority: HIGH
+      description: 'La page http://192.168.174.25/ ne repond pas, ne renvoie pas 200 ou ne contient plus "Intranet NeoLink" (S6).'

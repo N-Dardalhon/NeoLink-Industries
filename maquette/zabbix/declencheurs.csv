@@ -1,0 +1,209 @@
+Hote/Declencheur;Severite;Expression
+ICMP Ping: High ICMP ping loss;Avertissement;min(/fw01/icmppingloss,5m)>20 and min(/fw01/icmppingloss,5m)<100
+ICMP Ping: High ICMP ping loss;Avertissement;min(/SRVDC1/icmppingloss,5m)>20 and min(/SRVDC1/icmppingloss,5m)<100
+ICMP Ping: High ICMP ping response time;Avertissement;avg(/fw01/icmppingsec,5m)>0.15
+ICMP Ping: High ICMP ping response time;Avertissement;avg(/SRVDC1/icmppingsec,5m)>0.15
+ICMP Ping: Unavailable by ICMP ping;Haute;max(/fw01/icmpping,#3)=0
+ICMP Ping: Unavailable by ICMP ping;Haute;max(/SRVDC1/icmpping,#3)=0
+Intranet NeoLink : page indisponible ou incorrecte;Haute;last(/SRV-SUP/web.test.fail[Intranet])<>0
+Linux: High CPU utilization;Avertissement;min(/SRV-SUP/system.cpu.util[snmp,0],5m)>90
+Linux: High ICMP ping loss;Avertissement;min(/SRV-SUP/icmppingloss,5m)>20 and min(/SRV-SUP/icmppingloss,5m)<100
+Linux: High ICMP ping response time;Avertissement;avg(/SRV-SUP/icmppingsec,5m)>0.15
+Linux: High memory utilization;Moyenne;min(/SRV-SUP/vm.memory.util[snmp],5m)>90
+Linux: High swap space usage;Avertissement;max(/SRV-SUP/system.swap.pfree[snmp],5m)<50 and last(/SRV-SUP/system.swap.total[memTotalSwap.0])>0
+Linux: Host has been restarted;Avertissement;(last(/SRV-SUP/system.hw.uptime[hrSystemUptime.0])>0 and last(/SRV-SUP/system.hw.uptime[hrSystemUptime.0])<10m) or (last(/SRV-SUP/system.hw.uptime[hrSystemUptime.0])=0 and last(/SRV-SUP/system.net.uptime[sysUpTime.0])<10m)
+Linux: Interface eth0(): Ethernet has changed to lower speed than it was before;Information;"change(/SRV-SUP/net.if.speed[ifHighSpeed.2])<0 and last(/SRV-SUP/net.if.speed[ifHighSpeed.2])>0
+and (
+last(/SRV-SUP/net.if.type[ifType.2])=6 or
+last(/SRV-SUP/net.if.type[ifType.2])=7 or
+last(/SRV-SUP/net.if.type[ifType.2])=11 or
+last(/SRV-SUP/net.if.type[ifType.2])=62 or
+last(/SRV-SUP/net.if.type[ifType.2])=69 or
+last(/SRV-SUP/net.if.type[ifType.2])=117
+)
+and
+(last(/SRV-SUP/net.if.status[ifOperStatus.2])<>2)"
+Linux: Interface eth0(): High bandwidth usage;Avertissement;"(avg(/SRV-SUP/net.if.in[ifHCInOctets.2],15m)>(90/100)*last(/SRV-SUP/net.if.speed[ifHighSpeed.2]) or
+avg(/SRV-SUP/net.if.out[ifHCOutOctets.2],15m)>(90/100)*last(/SRV-SUP/net.if.speed[ifHighSpeed.2])) and
+last(/SRV-SUP/net.if.speed[ifHighSpeed.2])>0"
+Linux: Interface eth0(): High error rate;Avertissement;"min(/SRV-SUP/net.if.in.errors[ifInErrors.2],5m)>2
+or min(/SRV-SUP/net.if.out.errors[ifOutErrors.2],5m)>2"
+Linux: Interface eth0(): Link down;Moyenne;1=1 and last(/SRV-SUP/net.if.status[ifOperStatus.2])=2 and (last(/SRV-SUP/net.if.status[ifOperStatus.2],#1)<>last(/SRV-SUP/net.if.status[ifOperStatus.2],#2))
+Linux: Lack of available memory;Moyenne;max(/SRV-SUP/vm.memory.available[snmp],5m)<20M and last(/SRV-SUP/vm.memory.total[memTotalReal.0])>0
+Linux: Load average is too high;Moyenne;"min(/SRV-SUP/system.cpu.load.avg1[laLoad.1],5m)/last(/SRV-SUP/system.cpu.num[snmp])>1.5
+and last(/SRV-SUP/system.cpu.load.avg5[laLoad.2])>0
+and last(/SRV-SUP/system.cpu.load.avg15[laLoad.3])>0"
+Linux: No SNMP data collection;Avertissement;max(/SRV-SUP/zabbix[host,snmp,available],5m)=0
+Linux: System name has changed;Information;last(/SRV-SUP/system.name,#1)<>last(/SRV-SUP/system.name,#2) and length(last(/SRV-SUP/system.name))>0
+Linux: Unavailable by ICMP ping;Haute;max(/SRV-SUP/icmpping,#3)=0
+PFSense: DHCP server is not running;Moyenne;last(/fw01/pfsense.dhcpd.status)=0
+PFSense: DNS server is not running;Moyenne;last(/fw01/pfsense.dns.status)=0
+PFSense: Interface [vtnet0(WAN)]: Ethernet has changed to lower speed than it was before;Information;"change(/fw01/net.if.speed[1])<0 and last(/fw01/net.if.speed[1])>0
+and (
+last(/fw01/net.if.type[1])=6 or
+last(/fw01/net.if.type[1])=7 or
+last(/fw01/net.if.type[1])=11 or
+last(/fw01/net.if.type[1])=62 or
+last(/fw01/net.if.type[1])=69 or
+last(/fw01/net.if.type[1])=117
+)
+and
+(last(/fw01/net.if.status[1])<>2)"
+PFSense: Interface [vtnet0(WAN)]: High inbound bandwidth usage;Avertissement;"(avg(/fw01/net.if.in[1],15m)>(90/100)*last(/fw01/net.if.speed[1])) and
+last(/fw01/net.if.speed[1])>0"
+PFSense: Interface [vtnet0(WAN)]: High input error rate;Avertissement;min(/fw01/net.if.in.errors[1],5m)>2
+PFSense: Interface [vtnet0(WAN)]: High outbound bandwidth usage;Avertissement;"(avg(/fw01/net.if.out[1],15m)>(90/100)*last(/fw01/net.if.speed[1])) and
+last(/fw01/net.if.speed[1])>0"
+PFSense: Interface [vtnet0(WAN)]: High output error rate;Avertissement;min(/fw01/net.if.out.errors[1],5m)>2
+PFSense: Interface [vtnet0(WAN)]: Link down;Moyenne;1=1 and (last(/fw01/net.if.status[1])=2)
+PFSense: Interface [vtnet1(LAN)]: Ethernet has changed to lower speed than it was before;Information;"change(/fw01/net.if.speed[2])<0 and last(/fw01/net.if.speed[2])>0
+and (
+last(/fw01/net.if.type[2])=6 or
+last(/fw01/net.if.type[2])=7 or
+last(/fw01/net.if.type[2])=11 or
+last(/fw01/net.if.type[2])=62 or
+last(/fw01/net.if.type[2])=69 or
+last(/fw01/net.if.type[2])=117
+)
+and
+(last(/fw01/net.if.status[2])<>2)"
+PFSense: Interface [vtnet1(LAN)]: High inbound bandwidth usage;Avertissement;"(avg(/fw01/net.if.in[2],15m)>(90/100)*last(/fw01/net.if.speed[2])) and
+last(/fw01/net.if.speed[2])>0"
+PFSense: Interface [vtnet1(LAN)]: High input error rate;Avertissement;min(/fw01/net.if.in.errors[2],5m)>2
+PFSense: Interface [vtnet1(LAN)]: High outbound bandwidth usage;Avertissement;"(avg(/fw01/net.if.out[2],15m)>(90/100)*last(/fw01/net.if.speed[2])) and
+last(/fw01/net.if.speed[2])>0"
+PFSense: Interface [vtnet1(LAN)]: High output error rate;Avertissement;min(/fw01/net.if.out.errors[2],5m)>2
+PFSense: Interface [vtnet1(LAN)]: Link down;Moyenne;1=1 and (last(/fw01/net.if.status[2])=2)
+PFSense: Interface [vtnet2(VISITEURS)]: Ethernet has changed to lower speed than it was before;Information;"change(/fw01/net.if.speed[3])<0 and last(/fw01/net.if.speed[3])>0
+and (
+last(/fw01/net.if.type[3])=6 or
+last(/fw01/net.if.type[3])=7 or
+last(/fw01/net.if.type[3])=11 or
+last(/fw01/net.if.type[3])=62 or
+last(/fw01/net.if.type[3])=69 or
+last(/fw01/net.if.type[3])=117
+)
+and
+(last(/fw01/net.if.status[3])<>2)"
+PFSense: Interface [vtnet2(VISITEURS)]: High inbound bandwidth usage;Avertissement;"(avg(/fw01/net.if.in[3],15m)>(90/100)*last(/fw01/net.if.speed[3])) and
+last(/fw01/net.if.speed[3])>0"
+PFSense: Interface [vtnet2(VISITEURS)]: High input error rate;Avertissement;min(/fw01/net.if.in.errors[3],5m)>2
+PFSense: Interface [vtnet2(VISITEURS)]: High outbound bandwidth usage;Avertissement;"(avg(/fw01/net.if.out[3],15m)>(90/100)*last(/fw01/net.if.speed[3])) and
+last(/fw01/net.if.speed[3])>0"
+PFSense: Interface [vtnet2(VISITEURS)]: High output error rate;Avertissement;min(/fw01/net.if.out.errors[3],5m)>2
+PFSense: Interface [vtnet2(VISITEURS)]: Link down;Moyenne;1=1 and (last(/fw01/net.if.status[3])=2)
+PFSense: Interface [vtnet3(DMZ)]: Ethernet has changed to lower speed than it was before;Information;"change(/fw01/net.if.speed[4])<0 and last(/fw01/net.if.speed[4])>0
+and (
+last(/fw01/net.if.type[4])=6 or
+last(/fw01/net.if.type[4])=7 or
+last(/fw01/net.if.type[4])=11 or
+last(/fw01/net.if.type[4])=62 or
+last(/fw01/net.if.type[4])=69 or
+last(/fw01/net.if.type[4])=117
+)
+and
+(last(/fw01/net.if.status[4])<>2)"
+PFSense: Interface [vtnet3(DMZ)]: High inbound bandwidth usage;Avertissement;"(avg(/fw01/net.if.in[4],15m)>(90/100)*last(/fw01/net.if.speed[4])) and
+last(/fw01/net.if.speed[4])>0"
+PFSense: Interface [vtnet3(DMZ)]: High input error rate;Avertissement;min(/fw01/net.if.in.errors[4],5m)>2
+PFSense: Interface [vtnet3(DMZ)]: High outbound bandwidth usage;Avertissement;"(avg(/fw01/net.if.out[4],15m)>(90/100)*last(/fw01/net.if.speed[4])) and
+last(/fw01/net.if.speed[4])>0"
+PFSense: Interface [vtnet3(DMZ)]: High output error rate;Avertissement;min(/fw01/net.if.out.errors[4],5m)>2
+PFSense: Interface [vtnet3(DMZ)]: Link down;Moyenne;1=1 and (last(/fw01/net.if.status[4])=2)
+PFSense: No SNMP data collection;Avertissement;max(/fw01/zabbix[host,snmp,available],5m)=0
+PFSense: Packet filter is not running;Haute;last(/fw01/pfsense.pf.status)<>1
+PFSense: Source tracking table usage is high;Avertissement;min(/fw01/pfsense.source.tracking.table.pused,#3)>90
+PFSense: State table usage is high;Avertissement;min(/fw01/pfsense.state.table.pused,#3)>90
+PFSense: Web server is not running;Moyenne;last(/fw01/pfsense.nginx.status)=0
+SRVDC1 : ouvertures de session refusees en serie;Moyenne;count(/SRVDC1/eventlog[Security,,,,^4625$,,skip],5m)>=3
+"Windows: ""ADWS"" (Services Web Active Directory) is not running";Moyenne;"min(/SRVDC1/service.info[""ADWS"",state],#3)<>0"
+"Windows: ""AppHostSvc"" (Application Host Helper Service) is not running";Moyenne;"min(/SRVDC1/service.info[""AppHostSvc"",state],#3)<>0"
+"Windows: ""BFE"" (Moteur de filtrage de base) is not running";Moyenne;"min(/SRVDC1/service.info[""BFE"",state],#3)<>0"
+"Windows: ""BrokerInfrastructure"" (Service d’infrastructure des tâches en arrière-plan) is not running";Moyenne;"min(/SRVDC1/service.info[""BrokerInfrastructure"",state],#3)<>0"
+"Windows: ""CoreMessagingRegistrar"" (CoreMessaging) is not running";Moyenne;"min(/SRVDC1/service.info[""CoreMessagingRegistrar"",state],#3)<>0"
+"Windows: ""CryptSvc"" (Services de chiffrement) is not running";Moyenne;"min(/SRVDC1/service.info[""CryptSvc"",state],#3)<>0"
+"Windows: ""DFSR"" (Réplication DFS) is not running";Moyenne;"min(/SRVDC1/service.info[""DFSR"",state],#3)<>0"
+"Windows: ""DHCPServer"" (Serveur DHCP) is not running";Moyenne;"min(/SRVDC1/service.info[""DHCPServer"",state],#3)<>0"
+"Windows: ""DNS"" (Serveur DNS) is not running";Moyenne;"min(/SRVDC1/service.info[""DNS"",state],#3)<>0"
+"Windows: ""DPS"" (Service de stratégie de diagnostic) is not running";Moyenne;"min(/SRVDC1/service.info[""DPS"",state],#3)<>0"
+"Windows: ""DcomLaunch"" (Lanceur de processus serveur DCOM) is not running";Moyenne;"min(/SRVDC1/service.info[""DcomLaunch"",state],#3)<>0"
+"Windows: ""Dfs"" (Espace de noms DFS) is not running";Moyenne;"min(/SRVDC1/service.info[""Dfs"",state],#3)<>0"
+"Windows: ""Dhcp"" (Client DHCP) is not running";Moyenne;"min(/SRVDC1/service.info[""Dhcp"",state],#3)<>0"
+"Windows: ""DiagTrack"" (Expériences des utilisateurs connectés et télémétrie) is not running";Moyenne;"min(/SRVDC1/service.info[""DiagTrack"",state],#3)<>0"
+"Windows: ""DispBrokerDesktopSvc"" (Service de stratégie d'affichage) is not running";Moyenne;"min(/SRVDC1/service.info[""DispBrokerDesktopSvc"",state],#3)<>0"
+"Windows: ""Dnscache"" (Client DNS) is not running";Moyenne;"min(/SRVDC1/service.info[""Dnscache"",state],#3)<>0"
+"Windows: ""EventLog"" (Journal d’événements Windows) is not running";Moyenne;"min(/SRVDC1/service.info[""EventLog"",state],#3)<>0"
+"Windows: ""EventSystem"" (Système d’événement COM+) is not running";Moyenne;"min(/SRVDC1/service.info[""EventSystem"",state],#3)<>0"
+"Windows: ""FontCache"" (Service de cache de police Windows) is not running";Moyenne;"min(/SRVDC1/service.info[""FontCache"",state],#3)<>0"
+"Windows: ""IsmServ"" (Messagerie intersite) is not running";Moyenne;"min(/SRVDC1/service.info[""IsmServ"",state],#3)<>0"
+"Windows: ""Kdc"" (Centre de distribution de clés Kerberos) is not running";Moyenne;"min(/SRVDC1/service.info[""Kdc"",state],#3)<>0"
+"Windows: ""LSM"" (Gestionnaire de session locale) is not running";Moyenne;"min(/SRVDC1/service.info[""LSM"",state],#3)<>0"
+"Windows: ""LanmanServer"" (Serveur) is not running";Moyenne;"min(/SRVDC1/service.info[""LanmanServer"",state],#3)<>0"
+"Windows: ""LanmanWorkstation"" (Station de travail) is not running";Moyenne;"min(/SRVDC1/service.info[""LanmanWorkstation"",state],#3)<>0"
+"Windows: ""MDCoreSvc"" (Microsoft Defender Service de base) is not running";Moyenne;"min(/SRVDC1/service.info[""MDCoreSvc"",state],#3)<>0"
+"Windows: ""MSDTC"" (Coordinateur de transactions distribuées) is not running";Moyenne;"min(/SRVDC1/service.info[""MSDTC"",state],#3)<>0"
+"Windows: ""NTDS"" (Services de domaine Active Directory) is not running";Moyenne;"min(/SRVDC1/service.info[""NTDS"",state],#3)<>0"
+"Windows: ""Netlogon"" (Netlogon) is not running";Moyenne;"min(/SRVDC1/service.info[""Netlogon"",state],#3)<>0"
+"Windows: ""NlaSvc"" (Connaissance des emplacements réseau) is not running";Moyenne;"min(/SRVDC1/service.info[""NlaSvc"",state],#3)<>0"
+"Windows: ""Power"" (Alimentation) is not running";Moyenne;"min(/SRVDC1/service.info[""Power"",state],#3)<>0"
+"Windows: ""ProfSvc"" (Service de profil utilisateur) is not running";Moyenne;"min(/SRVDC1/service.info[""ProfSvc"",state],#3)<>0"
+"Windows: ""RpcEptMapper"" (Mappeur de point de terminaison RPC) is not running";Moyenne;"min(/SRVDC1/service.info[""RpcEptMapper"",state],#3)<>0"
+"Windows: ""RpcSs"" (Appel de procédure distante (RPC)) is not running";Moyenne;"min(/SRVDC1/service.info[""RpcSs"",state],#3)<>0"
+"Windows: ""SENS"" (Service de notification d’événements système) is not running";Moyenne;"min(/SRVDC1/service.info[""SENS"",state],#3)<>0"
+"Windows: ""SamSs"" (Gestionnaire de comptes de sécurité) is not running";Moyenne;"min(/SRVDC1/service.info[""SamSs"",state],#3)<>0"
+"Windows: ""Schedule"" (Planificateur de tâches) is not running";Moyenne;"min(/SRVDC1/service.info[""Schedule"",state],#3)<>0"
+"Windows: ""Spooler"" (Spouleur d’impression) is not running";Moyenne;"min(/SRVDC1/service.info[""Spooler"",state],#3)<>0"
+"Windows: ""SrmSvc"" (Gestionnaire de ressources du serveur de fichiers) is not running";Moyenne;"min(/SRVDC1/service.info[""SrmSvc"",state],#3)<>0"
+"Windows: ""StateRepository"" (Service State Repository (StateRepository)) is not running";Moyenne;"min(/SRVDC1/service.info[""StateRepository"",state],#3)<>0"
+"Windows: ""StorSvc"" (Service de stockage) is not running";Moyenne;"min(/SRVDC1/service.info[""StorSvc"",state],#3)<>0"
+"Windows: ""SysMain"" (SysMain) is not running";Moyenne;"min(/SRVDC1/service.info[""SysMain"",state],#3)<>0"
+"Windows: ""SystemEventsBroker"" (Service Broker des événements système) is not running";Moyenne;"min(/SRVDC1/service.info[""SystemEventsBroker"",state],#3)<>0"
+"Windows: ""Themes"" (Thèmes) is not running";Moyenne;"min(/SRVDC1/service.info[""Themes"",state],#3)<>0"
+"Windows: ""UALSVC"" (Service de journalisation des accès utilisateur) is not running";Moyenne;"min(/SRVDC1/service.info[""UALSVC"",state],#3)<>0"
+"Windows: ""UserManager"" (Gestionnaire des utilisateurs) is not running";Moyenne;"min(/SRVDC1/service.info[""UserManager"",state],#3)<>0"
+"Windows: ""UsoSvc"" (Mettre à jour le service Orchestrator) is not running";Moyenne;"min(/SRVDC1/service.info[""UsoSvc"",state],#3)<>0"
+"Windows: ""W32Time"" (Temps Windows) is not running";Moyenne;"min(/SRVDC1/service.info[""W32Time"",state],#3)<>0"
+"Windows: ""W3SVC"" (Service de publication World Wide Web) is not running";Moyenne;"min(/SRVDC1/service.info[""W3SVC"",state],#3)<>0"
+"Windows: ""WLMS"" (Windows Licensing Monitoring Service) is not running";Moyenne;"min(/SRVDC1/service.info[""WLMS"",state],#3)<>0"
+"Windows: ""Wcmsvc"" (Gestionnaire des connexions Windows) is not running";Moyenne;"min(/SRVDC1/service.info[""Wcmsvc"",state],#3)<>0"
+"Windows: ""WinDefend"" (Service antivirus Microsoft Defender) is not running";Moyenne;"min(/SRVDC1/service.info[""WinDefend"",state],#3)<>0"
+"Windows: ""WinRM"" (Gestion à distance de Windows (Gestion WSM)) is not running";Moyenne;"min(/SRVDC1/service.info[""WinRM"",state],#3)<>0"
+"Windows: ""Winmgmt"" (Infrastructure de gestion Windows) is not running";Moyenne;"min(/SRVDC1/service.info[""Winmgmt"",state],#3)<>0"
+"Windows: ""WpnService"" (Service du système de notifications Push Windows) is not running";Moyenne;"min(/SRVDC1/service.info[""WpnService"",state],#3)<>0"
+"Windows: ""Zabbix Agent 2"" (Zabbix Agent 2) is not running";Moyenne;"min(/SRVDC1/service.info[""Zabbix Agent 2"",state],#3)<>0"
+"Windows: ""iphlpsvc"" (Assistance IP) is not running";Moyenne;"min(/SRVDC1/service.info[""iphlpsvc"",state],#3)<>0"
+"Windows: ""mpssvc"" (Pare-feu Windows Defender) is not running";Moyenne;"min(/SRVDC1/service.info[""mpssvc"",state],#3)<>0"
+"Windows: ""nsi"" (Service Interface du magasin réseau) is not running";Moyenne;"min(/SRVDC1/service.info[""nsi"",state],#3)<>0"
+"Windows: ""ssh-agent"" (OpenSSH Authentication Agent) is not running";Moyenne;"min(/SRVDC1/service.info[""ssh-agent"",state],#3)<>0"
+"Windows: ""sshd"" (OpenSSH SSH Server) is not running";Moyenne;"min(/SRVDC1/service.info[""sshd"",state],#3)<>0"
+Windows: 0 C:: Disk is overloaded;Avertissement;"min(/SRVDC1/perf_counter_en[""\PhysicalDisk(0 C:)\% Idle Time"",60],15m)>95"
+Windows: 0 C:: Disk read request responses are too high;Avertissement;"min(/SRVDC1/perf_counter_en[""\PhysicalDisk(0 C:)\Avg. Disk sec/Read"",60],15m) > 0.02"
+Windows: 0 C:: Disk write request responses are too high;Avertissement;"min(/SRVDC1/perf_counter_en[""\PhysicalDisk(0 C:)\Avg. Disk sec/Write"",60],15m) > 0.02"
+Windows: CPU interrupt time is too high;Avertissement;"min(/SRVDC1/perf_counter_en[""\Processor Information(_total)\% Interrupt Time""],5m)>50"
+Windows: CPU privileged time is too high;Avertissement;"min(/SRVDC1/perf_counter_en[""\Processor Information(_total)\% Privileged Time""],5m)>30"
+Windows: CPU queue length is too high;Avertissement;"min(/SRVDC1/perf_counter_en[""\System\Processor Queue Length""],5m) - last(/SRVDC1/wmi.get[root/cimv2,""Select NumberOfLogicalProcessors from Win32_ComputerSystem""]) * 2 > 3"
+Windows: FS [Windows(C:)]: Space is critically low;Moyenne;min(/SRVDC1/vfs.fs.dependent.size[C:,pused],5m)>90
+Windows: FS [Windows(C:)]: Space is low;Avertissement;min(/SRVDC1/vfs.fs.dependent.size[C:,pused],5m)>80
+Windows: High CPU utilization;Avertissement;min(/SRVDC1/system.cpu.util,5m)>90
+Windows: High memory utilization;Moyenne;min(/SRVDC1/vm.memory.util,5m)>90
+Windows: High swap space usage;Avertissement;max(/SRVDC1/system.swap.pfree,5m)<20 and last(/SRVDC1/system.swap.size[,total])>0
+Windows: Host has been restarted;Avertissement;last(/SRVDC1/system.uptime)<10m
+Windows: Interface Intel(R) 82574L Gigabit Network Connection(Ethernet): Ethernet has changed to lower speed than it was before;Information;"change(/SRVDC1/net.if.speed[""{0580F2E6-17F9-494C-B48D-28582DDA7E9B}""])<0 and
+last(/SRVDC1/net.if.speed[""{0580F2E6-17F9-494C-B48D-28582DDA7E9B}""])>0 and
+last(/SRVDC1/net.if.status[""{0580F2E6-17F9-494C-B48D-28582DDA7E9B}""])=2"
+Windows: Interface Intel(R) 82574L Gigabit Network Connection(Ethernet): High bandwidth usage;Avertissement;"(avg(/SRVDC1/net.if.in[""{0580F2E6-17F9-494C-B48D-28582DDA7E9B}""],15m)>(90/100)*last(/SRVDC1/net.if.speed[""{0580F2E6-17F9-494C-B48D-28582DDA7E9B}""]) or
+avg(/SRVDC1/net.if.out[""{0580F2E6-17F9-494C-B48D-28582DDA7E9B}""],15m)>(90/100)*last(/SRVDC1/net.if.speed[""{0580F2E6-17F9-494C-B48D-28582DDA7E9B}""])) and
+last(/SRVDC1/net.if.speed[""{0580F2E6-17F9-494C-B48D-28582DDA7E9B}""])>0"
+Windows: Interface Intel(R) 82574L Gigabit Network Connection(Ethernet): High error rate;Avertissement;"min(/SRVDC1/net.if.in[""{0580F2E6-17F9-494C-B48D-28582DDA7E9B}"",errors],5m)>2
+or min(/SRVDC1/net.if.out[""{0580F2E6-17F9-494C-B48D-28582DDA7E9B}"",errors],5m)>2"
+Windows: Interface Intel(R) 82574L Gigabit Network Connection(Ethernet): Link down;Moyenne;"1=1 and last(/SRVDC1/net.if.status[""{0580F2E6-17F9-494C-B48D-28582DDA7E9B}""])<>2 and (last(/SRVDC1/net.if.status[""{0580F2E6-17F9-494C-B48D-28582DDA7E9B}""],#1)<>last(/SRVDC1/net.if.status[""{0580F2E6-17F9-494C-B48D-28582DDA7E9B}""],#2))"
+Windows: Number of free system page table entries is too low;Avertissement;"max(/SRVDC1/perf_counter_en[""\Memory\Free System Page Table Entries""],5m)<5000"
+Windows: Operating system description has changed;Information;change(/SRVDC1/system.sw.os) and length(last(/SRVDC1/system.sw.os))>0
+Windows: System name has changed;Information;change(/SRVDC1/system.hostname) and length(last(/SRVDC1/system.hostname))>0
+Windows: System time is out of sync;Avertissement;fuzzytime(/SRVDC1/system.localtime,60s)=0
+Windows: The Memory Pages/sec is too high;Avertissement;"min(/SRVDC1/perf_counter_en[""\Memory\Pages/sec""],5m)>1000"
+Windows: Zabbix agent is not available;Moyenne;max(/SRVDC1/zabbix[host,agent,available],3m)=0
+fw01 : interface DMZ (vtnet3) hors service;Moyenne;last(/fw01/net.if.status[4])<>1
+fw01 : interface LAN (vtnet1) hors service;Moyenne;last(/fw01/net.if.status[2])<>1
+fw01 : interface VISITEURS (vtnet2) hors service;Moyenne;last(/fw01/net.if.status[3])<>1
+fw01 : interface WAN (vtnet0) hors service;Moyenne;last(/fw01/net.if.status[1])<>1

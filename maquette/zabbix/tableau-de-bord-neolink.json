@@ -1,0 +1,76 @@
+[
+  {
+    "dashboardid": "401",
+    "name": "NeoLink",
+    "userid": "1",
+    "private": "1",
+    "display_period": "30",
+    "auto_start": "1",
+    "uuid": "",
+    "pages": [
+      {
+        "dashboard_pageid": "28604",
+        "name": "",
+        "display_period": "0",
+        "widgets": [
+          {
+            "widgetid": "113828",
+            "type": "problems",
+            "name": "Problemes en cours",
+            "x": "0",
+            "y": "0",
+            "width": "36",
+            "height": "6",
+            "view_mode": "0",
+            "fields": [
+              {
+                "type": "2",
+                "name": "groupids.0",
+                "value": "22"
+              }
+            ]
+          },
+          {
+            "widgetid": "113829",
+            "type": "hostavail",
+            "name": "Disponibilite des machines",
+            "x": "36",
+            "y": "0",
+            "width": "36",
+            "height": "3",
+            "view_mode": "0",
+            "fields": [
+              {
+                "type": "2",
+                "name": "groupids.0",
+                "value": "22"
+              }
+            ]
+          },
+          {
+            "widgetid": "113830",
+            "type": "svggraph",
+            "name": "Trafic WAN du pare-feu (vtnet0)",
+            "x": "0",
+            "y": "6",
+            "width": "72",
+            "height": "5",
+            "view_mode": "0",
+            "fields": [
+              {
+                "type": "1",
+                "name": "ds.0.hosts.0",
+                "value": "fw01"
+              },
+              {
+                "type": "1",
+                "name": "ds.0.items.0",
+                "value": "*vtnet0*Bits*"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+]

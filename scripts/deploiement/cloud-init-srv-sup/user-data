@@ -1,0 +1,28 @@
+#cloud-config
+hostname: srv-sup
+fqdn: srv-sup.neolink.intra
+timezone: Europe/Paris
+users:
+  - name: supadmin
+    gecos: Administrateur SRV-SUP
+    groups: [sudo]
+    shell: /bin/bash
+    lock_passwd: false
+    passwd: "<hash SHA-512 du mot de passe : mkpasswd -m sha-512>"
+    ssh_authorized_keys:
+      - <clé publique SSH de l’administrateur>
+ssh_pwauth: true
+write_files:
+  - path: /etc/systemd/timesyncd.conf.d/neolink.conf
+    content: |
+      [Time]
+      NTP=192.168.174.11
+      # l'horloge locale de SRVDC1 annonce une grande dispersion : sans cette ligne, timesyncd la refuse
+      RootDistanceMaxSec=30
+package_update: true
+package_upgrade: true
+packages: [docker.io, docker-compose-v2, snmp, snmpd, tcpdump, curl]
+runcmd:
+  - systemctl restart systemd-timesyncd
+  - systemctl enable --now docker
+  - touch /var/lib/cloud/neolink-pret

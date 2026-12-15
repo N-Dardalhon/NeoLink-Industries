@@ -1,0 +1,13 @@
+# Jamais dans le dépôt : secrets, VM, images
+identifiants.txt
+*.key
+lab_key*
+known_hosts*
+.env
+*.qcow2
+*.vmdk
+*.ova
+*.iso
+*.iso.gz
+*.zip
+sauvegardes/

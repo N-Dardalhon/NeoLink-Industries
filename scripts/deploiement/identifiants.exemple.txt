@@ -1,0 +1,4 @@
+# Modèle du fichier identifiants.txt lu par creer-vm.sh et lab.sh. Le vrai fichier n'est JAMAIS versionné.
+ADMIN_PW=<mot de passe administrateur du lab>
+DSRM_PW=<mot de passe de restauration AD (DSRM)>
+USER_PW=<mot de passe des comptes de test>

@@ -1,0 +1,1 @@
+﻿$g = Get-GPO GPO_IT_Raccourci_CESI; "Version utilisateur : DS $($g.User.DSVersion) / SYSVOL $($g.User.SysvolVersion)"; (Get-ADObject "CN={$($g.Id)},CN=Policies,CN=System,DC=neolink,DC=intra" -Properties gPCUserExtensionNames).gPCUserExtensionNames

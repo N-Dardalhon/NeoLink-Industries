@@ -1,0 +1,125 @@
+﻿=== C:\Partages\Commun
+C:\Partages\Commun AUTORITE NT\Utilisateurs authentifiés:(RX)
+                   AUTORITE NT\Système:(OI)(CI)(F)
+                   BUILTIN\Administrateurs:(OI)(CI)(F)
+=== C:\Partages\DATA-Administratif
+C:\Partages\DATA-Administratif NEOLINK\GDL_DATA-Admin_R:(OI)(CI)(RX)
+                               NEOLINK\GDL_DATA-Admin_RW:(OI)(CI)(M)
+                               AUTORITE NT\Système:(OI)(CI)(F)
+                               BUILTIN\Administrateurs:(OI)(CI)(F)
+=== C:\Partages\DATA-IT
+C:\Partages\DATA-IT NEOLINK\GDL_DATA-IT_R:(OI)(CI)(RX)
+                    NEOLINK\GDL_DATA-IT_RW:(OI)(CI)(M)
+                    AUTORITE NT\Système:(OI)(CI)(F)
+                    BUILTIN\Administrateurs:(OI)(CI)(F)
+=== C:\Partages\IT
+C:\Partages\IT S-1-5-21-869829320-988223691-3336679112-1107:(OI)(CI)(M)
+               NEOLINK\GG-IT:(OI)(CI)(M)
+               AUTORITE NT\Système:(I)(OI)(CI)(F)
+               BUILTIN\Administrateurs:(I)(OI)(CI)(F)
+               BUILTIN\Utilisateurs:(I)(OI)(CI)(RX)
+               BUILTIN\Utilisateurs:(I)(CI)(AD)
+               BUILTIN\Utilisateurs:(I)(CI)(WD)
+               CREATEUR PROPRIETAIRE:(I)(OI)(CI)(IO)(F)
+=== C:\Partages\Personnels
+C:\Partages\Personnels AUTORITE NT\Utilisateurs authentifiés:(RX)
+                       AUTORITE NT\Système:(OI)(CI)(F)
+                       BUILTIN\Administrateurs:(OI)(CI)(F)
+=== C:\Partages\Services
+C:\Partages\Services AUTORITE NT\Utilisateurs authentifiés:(RX)
+                     AUTORITE NT\Système:(OI)(CI)(F)
+                     BUILTIN\Administrateurs:(OI)(CI)(F)
+=== C:\Partages\Commun\Diffusion-Direction
+C:\Partages\Commun\Diffusion-Direction NEOLINK\GDL_COMMUN_Diffusion_RW:(RX,W)
+                                       NEOLINK\GDL_COMMUN_Diffusion_R:(OI)(CI)(RX)
+                                       NEOLINK\GDL_COMMUN_Diffusion_RW:(OI)(CI)(IO)(M)
+                                       AUTORITE NT\Système:(OI)(CI)(F)
+                                       BUILTIN\Administrateurs:(OI)(CI)(F)
+=== C:\Partages\Commun\Echanges
+C:\Partages\Commun\Echanges NEOLINK\GDL_COMMUN_Echanges_RW:(RX,W)
+                            NEOLINK\GDL_COMMUN_Echanges_RW:(OI)(CI)(IO)(M)
+                            AUTORITE NT\Système:(OI)(CI)(F)
+                            BUILTIN\Administrateurs:(OI)(CI)(F)
+=== C:\Partages\Personnels\claire.martin
+C:\Partages\Personnels\claire.martin NEOLINK\claire.martin:(OI)(CI)(M)
+                                     AUTORITE NT\Système:(OI)(CI)(F)
+                                     BUILTIN\Administrateurs:(OI)(CI)(F)
+=== C:\Partages\Personnels\emma.simon
+C:\Partages\Personnels\emma.simon NEOLINK\emma.simon:(OI)(CI)(M)
+                                  AUTORITE NT\Système:(OI)(CI)(F)
+                                  BUILTIN\Administrateurs:(OI)(CI)(F)
+=== C:\Partages\Personnels\hugo.michel
+C:\Partages\Personnels\hugo.michel NEOLINK\hugo.michel:(OI)(CI)(M)
+                                   AUTORITE NT\Système:(OI)(CI)(F)
+                                   BUILTIN\Administrateurs:(OI)(CI)(F)
+=== C:\Partages\Personnels\julie.petit
+C:\Partages\Personnels\julie.petit NEOLINK\julie.petit:(OI)(CI)(M)
+                                   AUTORITE NT\Système:(OI)(CI)(F)
+                                   BUILTIN\Administrateurs:(OI)(CI)(F)
+=== C:\Partages\Personnels\lucas.moreau
+C:\Partages\Personnels\lucas.moreau NEOLINK\lucas.moreau:(OI)(CI)(M)
+                                    AUTORITE NT\Système:(OI)(CI)(F)
+                                    BUILTIN\Administrateurs:(OI)(CI)(F)
+=== C:\Partages\Personnels\marc.durand
+C:\Partages\Personnels\marc.durand NEOLINK\marc.durand:(OI)(CI)(M)
+                                   AUTORITE NT\Système:(OI)(CI)(F)
+                                   BUILTIN\Administrateurs:(OI)(CI)(F)
+=== C:\Partages\Personnels\nadia.lefevre
+C:\Partages\Personnels\nadia.lefevre NEOLINK\nadia.lefevre:(OI)(CI)(M)
+                                     AUTORITE NT\Système:(OI)(CI)(F)
+                                     BUILTIN\Administrateurs:(OI)(CI)(F)
+=== C:\Partages\Personnels\sophie.bernard
+C:\Partages\Personnels\sophie.bernard NEOLINK\sophie.bernard:(OI)(CI)(M)
+                                      AUTORITE NT\Système:(OI)(CI)(F)
+                                      BUILTIN\Administrateurs:(OI)(CI)(F)
+=== C:\Partages\Personnels\thomas.laurent
+C:\Partages\Personnels\thomas.laurent NEOLINK\thomas.laurent:(OI)(CI)(M)
+                                      AUTORITE NT\Système:(OI)(CI)(F)
+                                      BUILTIN\Administrateurs:(OI)(CI)(F)
+=== C:\Partages\Services\Atelier
+C:\Partages\Services\Atelier NEOLINK\GDL_SVC_Atelier_RW:(RX,W)
+                             NEOLINK\GDL_SVC_Atelier_R:(OI)(CI)(RX)
+                             NEOLINK\GDL_SVC_Atelier_RW:(OI)(CI)(IO)(M)
+                             AUTORITE NT\Système:(OI)(CI)(F)
+                             BUILTIN\Administrateurs:(OI)(CI)(F)
+=== C:\Partages\Services\BureauEtudes
+C:\Partages\Services\BureauEtudes NEOLINK\GDL_SVC_BureauEtudes_RW:(RX,W)
+                                  NEOLINK\GDL_SVC_BureauEtudes_R:(OI)(CI)(RX)
+                                  NEOLINK\GDL_SVC_BureauEtudes_RW:(OI)(CI)(IO)(M)
+                                  AUTORITE NT\Système:(OI)(CI)(F)
+                                  BUILTIN\Administrateurs:(OI)(CI)(F)
+=== C:\Partages\Services\Commerce
+C:\Partages\Services\Commerce NEOLINK\GDL_SVC_Commerce_RW:(RX,W)
+                              NEOLINK\GDL_SVC_Commerce_R:(OI)(CI)(RX)
+                              NEOLINK\GDL_SVC_Commerce_RW:(OI)(CI)(IO)(M)
+                              AUTORITE NT\Système:(OI)(CI)(F)
+                              BUILTIN\Administrateurs:(OI)(CI)(F)
+=== C:\Partages\Services\Comptabilite
+C:\Partages\Services\Comptabilite NEOLINK\GDL_SVC_Comptabilite_RW:(RX,W)
+                                  NEOLINK\GDL_SVC_Comptabilite_R:(OI)(CI)(RX)
+                                  NEOLINK\GDL_SVC_Comptabilite_RW:(OI)(CI)(IO)(M)
+                                  AUTORITE NT\Système:(OI)(CI)(F)
+                                  BUILTIN\Administrateurs:(OI)(CI)(F)
+=== C:\Partages\Services\Direction
+C:\Partages\Services\Direction NEOLINK\GDL_SVC_Direction_RW:(RX,W)
+                               NEOLINK\GDL_SVC_Direction_RW:(OI)(CI)(IO)(M)
+                               AUTORITE NT\Système:(OI)(CI)(F)
+                               BUILTIN\Administrateurs:(OI)(CI)(F)
+=== C:\Partages\Services\Informatique
+C:\Partages\Services\Informatique NEOLINK\GDL_SVC_Informatique_RW:(RX,W)
+                                  NEOLINK\GDL_SVC_Informatique_R:(OI)(CI)(RX)
+                                  NEOLINK\GDL_SVC_Informatique_RW:(OI)(CI)(IO)(M)
+                                  AUTORITE NT\Système:(OI)(CI)(F)
+                                  BUILTIN\Administrateurs:(OI)(CI)(F)
+=== C:\Partages\Services\RH
+C:\Partages\Services\RH NEOLINK\GDL_SVC_RH_RW:(RX,W)
+                        NEOLINK\GDL_SVC_RH_R:(OI)(CI)(RX)
+                        NEOLINK\GDL_SVC_RH_RW:(OI)(CI)(IO)(M)
+                        AUTORITE NT\Système:(OI)(CI)(F)
+                        BUILTIN\Administrateurs:(OI)(CI)(F)
+=== C:\Partages\Services\Support
+C:\Partages\Services\Support NEOLINK\GDL_SVC_Support_RW:(RX,W)
+                             NEOLINK\GDL_SVC_Support_R:(OI)(CI)(RX)
+                             NEOLINK\GDL_SVC_Support_RW:(OI)(CI)(IO)(M)
+                             AUTORITE NT\Système:(OI)(CI)(F)
+                             BUILTIN\Administrateurs:(OI)(CI)(F)

@@ -1,0 +1,7 @@
+﻿"HostName";"RecordType";"Donnee";"TimeToLive"
+"@";"NS";"srvdc1.neolink.intra.";"01:00:00"
+"@";"SOA";"";"01:00:00"
+"11";"PTR";"SRVDC1.neolink.intra.";"00:20:00"
+"20";"PTR";"PC01.neolink.intra.";"00:20:00"
+"25";"PTR";"srv-sup.neolink.intra.";"01:00:00"
+"254";"PTR";"fw01.neolink.intra.";"01:00:00"
