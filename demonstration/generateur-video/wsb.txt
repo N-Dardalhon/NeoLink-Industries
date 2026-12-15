@@ -1,0 +1,11 @@
+$ Get-WBPolicy
+Planifiée chaque jour à 22:00 · cible : NAS-SAUVEGARDES (S:)
+Contenu : état du système (annuaire AD, SYSVOL, registre) + C:\Partages
+$ wbadmin start backup -backupTarget:S: -include:C:\Partages -vssFull -quiet
+!v Sauvegarde du 15/12/2026 13:38 terminée · version 12/15/2026-12:38
+$ Remove-Item C:\Partages\Commun\Budget-2027.xlsx.txt ; Test-Path …
+!r False      ← fichier perdu
+$ $s = Get-WBBackupSet | Select -Last 1
+$ Start-WBFileRecovery -BackupSet $s -SourcePath C:\Partages\Commun\Budget-2027.xlsx.txt …
+Récupération de fichiers à partir de C:\Partages\Commun\Budget-2027.xlsx.txt : Terminé.
+!v Budget NeoLink 2027 - document de test de la restauration (15/12/2026 11:58)
